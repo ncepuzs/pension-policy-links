@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>养老保险视同缴费政策文件速查导航</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #244b7a 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(30, 58, 95, 0.14);
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .dot-pdf { background: #ef4444; }
+    .dot-gov { background: #3b82f6; }
+    .dot-db  { background: #10b981; }
+    .dot-idx { background: #f59e0b; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+    .filter-btn.active {
+      background: #1e3a5f;
+      border-color: #1e3a5f;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .search-box {
+      position: relative;
+      flex: 0 1 280px;
+      min-width: 200px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .table-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid #eef2f6;
+      transition: background 0.12s ease;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fafcff; }
+    tbody tr.supplement-row { background: #fcfcfd; }
+    tbody tr.supplement-row:hover { background: #f8fafc; }
+    td {
+      padding: 16px;
+      vertical-align: top;
+      font-size: 13.5px;
+    }
+
+    .doc-num {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 14px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .badge-core { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge-sup  { background: #f3e8ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+    .badge-exp  { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .doc-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .doc-title {
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+    .doc-quote {
+      font-size: 12.5px;
+      color: #475569;
+      background: #f8fafc;
+      border-left: 3px solid #94a3b8;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 6px;
+    }
+    .doc-quote strong { color: #1e293b; }
+
+    .link-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 245px;
+    }
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      flex: 1 1 auto;
+      line-height: 1.3;
+    }
+    .btn-pdf {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    .btn-pdf:hover {
+      background: #b91c1c;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+    .btn-gov {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .btn-gov:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .btn-db {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .btn-db:hover {
+      background: #047857;
+      color: #ffffff;
+      border-color: #047857;
+    }
+    .btn-idx {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .btn-idx:hover {
+      background: #b45309;
+      color: #ffffff;
+      border-color: #b45309;
+    }
+    .copy-btn {
+      flex: 0 0 auto;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #64748b;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .copy-btn:hover {
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    .copy-btn.copied {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .backup-links {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .backup-chip {
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 12px;
+      transition: all 0.15s ease;
+    }
+    .backup-chip:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .note-col {
+      font-size: 12.5px;
+      color: #475569;
+      min-width: 190px;
+    }
+    .note-col ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .note-col li {
+      margin-bottom: 5px;
+    }
+    .note-col li:last-child { margin-bottom: 0; }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .container { padding: 14px 12px 36px; }
+      header { padding: 18px 16px; }
+      header h1 { font-size: 18px; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tbody tr {
+        padding: 14px;
+        border-bottom: 8px solid #f1f5f9;
+      }
+      td {
+        padding: 6px 0;
+      }
+      .link-group, .note-col { min-width: 0; }
+      .doc-num { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>养老保险视同缴费政策文件速查导航</h1>
+      <p>点击下方彩色按钮，直接跳转对应真实政府官网、官方原版 PDF 扫描件或完整法规库页面；下方灰色标签另提供本站 HTTPS 精简版原件/文档直下，防止手机端个别旧站打不开。</p>
+      <div class="legend-bar">
+        <span class="legend-item"><span class="dot dot-pdf"></span>红色：官方 PDF 原件直达</span>
+        <span class="legend-item"><span class="dot dot-gov"></span>蓝色：政府/社保官网原文</span>
+        <span class="legend-item"><span class="dot dot-db"></span>绿色：法规库完整全文（含附件）</span>
+        <span class="legend-item"><span class="dot dot-idx"></span>橙色：目录索引 / 专业库检索</span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-filter="all">全部文件 (6)</button>
+        <button class="filter-btn" data-filter="core">核心依据 (4)</button>
+        <button class="filter-btn" data-filter="pdf">含官方 PDF 直达</button>
+        <button class="filter-btn" data-filter="nmg">内蒙古 / 通辽相关</button>
+        <button class="filter-btn" data-filter="rail">铁路行业相关</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="搜索文号、标题或关键词…" />
+      </div>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 17%;">文件文号 / 属性</th>
+            <th style="width: 31%;">文件名称与核心依据</th>
+            <th style="width: 31%;">直达真实官网 / PDF 链接</th>
+            <th style="width: 21%;">版本完整度与查阅提示</th>
+          </tr>
+        </thead>
+        <tbody id="docBody">
+          <!-- 1. 国发〔1995〕6号 -->
+          <tr data-tags="core pdf" data-search="国发〔1995〕6号 国发1995 6号 国务院关于深化企业职工养老保险制度改革的通知 国务院公报 山东政报 视同缴费年限 连续工龄">
+            <td>
+              <div class="doc-num">国发〔1995〕6号</div>
+              <span class="badge badge-core">核心依据</span>
+              <div class="doc-meta">发文机关：国务院<br />日期：1995年3月1日</div>
+            </td>
+            <td>
+              <div class="doc-title">国务院关于深化企业职工养老保险制度改革的通知</div>
+              <div class="doc-quote">
+                <strong>核心原句（附件二第一（二）条）：</strong>“实行个人缴费制度前，职工的连续工龄可视同缴费年限。”
+              </div>
+              <div class="backup-links">
+                <span>本站高速直看：</span>
+                <a class="backup-chip" href="./files/guofa-1995-6-gongbao.pdf" target="_blank">📄 国务院公报节选PDF (4页)</a>
+                <a class="backup-chip" href="./files/guofa-1995-6-full.pdf" target="_blank">📄 含附件一二完整原版PDF (7页)</a>
+              </div>
+            </td>
+            <td>
+              <div class="link-group">
+                <div class="link-row">
+                  <a class="btn-link btn-pdf" href="https://www.gov.cn/gongbao/shuju/1995/gwyb199505.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>📄</span><span>中国政府网 · 国务院公报 PDF</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://www.gov.cn/gongbao/shuju/1995/gwyb199505.pdf">复制</button>
+                </div>
+                <div class="link-row">
+                  <a class="btn-link btn-pdf" href="http://app.shandong.gov.cn/zhengbao/1995/1995-04.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>📄</span><span>山东省政府网 · 政报完整版 PDF</span>
+                  </a>
+                  <button class="copy-btn" data-url="http://app.shandong.gov.cn/zhengbao/1995/1995-04.pdf">复制</button>
+                </div>
+                <div class="link-row">
+                  <a class="btn-link btn-db" href="https://zc.51shebao.com/detail/803358" target="_blank" rel="noopener noreferrer">
+                    <span>🌐</span><span>51社保政策库 · 含附件一二全文</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://zc.51shebao.com/detail/803358">复制</button>
+                </div>
+              </div>
+            </td>
+            <td class="note-col">
+              <ul>
+                <li><strong>国务院公报 PDF</strong>：翻至 <strong>第19–22页</strong>（原页码147–150页），为正文全部十一条。</li>
+                <li><strong>山东政报 PDF</strong>：翻至 <strong>第14–20页</strong>（原页码10–16页），含正文 + 附件一、二扫描原件（手机端可直接点左侧“含附件一二完整原版PDF”，仅3.4MB）。</li>
+              </ul>
+            </td>
+          </tr>
+
+          <!-- 2. 劳办发〔1997〕116号 -->
+          <tr data-tags="core" data-search="劳办发〔1997〕116号 劳办发1997 116号 职工基本养老保险个人账户管理暂行办法 劳动部办公厅 吉林社保 沈阳社保 南安 视同缴费年限">
+            <td>
+              <div class="doc-num">劳办发〔1997〕116号</div>
+              <span class="badge badge-core">核心依据</span>
+              <div class="doc-meta">发文机关：原劳动部办公厅<br />日期：1997年12月22日</div>
+            </td>
+            <td>
+              <div class="doc-title">劳动部办公厅关于印发《职工基本养老保险个人账户管理暂行办法》的通知</div>
+              <div class="doc-quote">
+                <strong>核心原句（附件2指标解释 / 官方引用）：</strong>“视同缴费年限是指参保职工实际缴费年限之前的按国家有关规定计算的连续工作年限。”
+              </div>
+              <div class="backup-links">
+                <span>本站高速直下：</span>
+                <a class="backup-chip" href="./files/laobanfa-1997-116.docx" download="劳办发〔1997〕116号_职工基本养老保险个人账户管理暂行办法.docx">📥 下载 Word 整理版</a>
+              </div>
+            </td>
+            <td>
+              <div class="link-group">
+                <div class="link-row">
+                  <a class="btn-link btn-gov" href="https://jlsi.jl.gov.cn/zcfgjjd/qyzgylbx/200701/t20070110_7261899.html" target="_blank" rel="noopener noreferrer">
+                    <span>🏛️</span><span>吉林省社保局官网 · 正文全文</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://jlsi.jl.gov.cn/zcfgjjd/qyzgylbx/200701/t20070110_7261899.html">复制</button>
+                </div>
+                <div class="link-row">
+                  <a class="btn-link btn-gov" href="https://sbzx.shenyang.gov.cn/hdjl/cjwtjd/202208/t20220809_3870845.html" target="_blank" rel="noopener noreferrer">
+                    <span>🏛️</span><span>沈阳社保官网 · 视同缴费定义引用</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://sbzx.shenyang.gov.cn/hdjl/cjwtjd/202208/t20220809_3870845.html">复制</button>
+                </div>
+                <div class="link-row">
+                  <a class="btn-link btn-gov" href="https://www.nanan.gov.cn/wsbs/hdzsk/rlzyhshbzj/202211/t20221107_2796302.htm" target="_blank" rel="noopener noreferrer">
+                    <span>🏛️</span><span>南安市政府官网 · 政策问答引用</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://www.nanan.gov.cn/wsbs/hdzsk/rlzyhshbzj/202211/t20221107_2796302.htm">复制</button>
+                </div>
+                <div class="link-row">
+                  <a class="btn-link btn-db" href="https://zc.51shebao.com/detail/819557" target="_blank" rel="noopener noreferrer">
+                    <span>🌐</span><span>51社保政策库 · 备用全文</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://zc.51shebao.com/detail/819557">复制</button>
+                </div>
+              </div>
+            </td>
+            <td class="note-col">
+              <ul>
+                <li>吉林社保官网为权威 <code>.gov.cn</code> 全文页，办法第6条列明记录“视同缴费年限”。</li>
+                <li>网上转载多省略附件1–3表式；沈阳社保与南安政府官网问答页直接原句引用了附件2的“视同缴费年限”定义。</li>
+              </ul>
+            </td>
+          </tr>
+
+          <!-- 3. 内政办字〔2006〕253号 -->
+          <tr data-tags="core nmg" data-search="内政办字〔2006〕253号 内政办字2006 253号 内蒙古 通辽 关于改革企业职工基本养老金计发办法有关问题意见的通知 连续工龄 视同缴费年限">
+            <td>
+              <div class="doc-num">内政办字〔2006〕253号</div>
+              <span class="badge badge-core">核心依据</span>
+              <div class="doc-meta">发文机关：内蒙古政府办公厅<br />日期：2006年8月7日</div>
+            </td>
+            <td>
+              <div class="doc-title">内蒙古自治区人民政府办公厅转发关于改革企业职工基本养老金计发办法有关问题意见的通知</div>
+              <div class="doc-quote">
+                <strong>核心原句（附件《解释》二、缴费年限）：</strong>“实行个人缴费制度之前，按国家和自治区规定计算的连续工龄，可视同缴费年限。”
+              </div>
+              <div class="backup-links">
+                <span>本站高速直下：</span>
+                <a class="backup-chip" href="./files/neizhengbanzi-2006-253.docx" download="内政办字〔2006〕253号_正文及完整解释附件.docx">📥 下载含《解释》附件 Word 版</a>
+              </div>
+            </td>
+            <td>
+              <div class="link-group">
+                <div class="link-row">
+                  <a class="btn-link btn-gov" href="https://zwfw.tongliao.gov.cn/zwgk/zfxxgk/fdzdgknr/fdzdlzzcjd/202201/t20220112_997227.html" target="_blank" rel="noopener noreferrer">
+                    <span>🏛️</span><span>通辽市政府政务网 · 官方正文</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://zwfw.tongliao.gov.cn/zwgk/zfxxgk/fdzdgknr/fdzdlzzcjd/202201/t20220112_997227.html">复制</button>
+                </div>
+                <div class="link-row">
+                  <a class="btn-link btn-db" href="http://www.fcouncil.com/index.php/Home/server/lawdetail/ID/48093" target="_blank" rel="noopener noreferrer">
+                    <span>🌐</span><span>F-Council 法规库 · 含完整《解释》附件</span>
+                  </a>
+                  <button class="copy-btn" data-url="http://www.fcouncil.com/index.php/Home/server/lawdetail/ID/48093">复制</button>
+                </div>
+              </div>
+            </td>
+            <td class="note-col">
+              <ul>
+                <li><strong>通辽政务网</strong>为当地政府官方发布页，含通知及《意见》十条正文。</li>
+                <li><strong>F-Council 法规库</strong>完整附带了《关于改革企业职工基本养老金计发办法有关问题的解释》，含“二、缴费年限”原句。</li>
+              </ul>
+            </td>
+          </tr>
+
+          <!-- 4. 铁劳〔1993〕147号 -->
+          <tr data-tags="core rail" data-search="铁劳〔1993〕147号 铁劳1993 147号 铁路企业职工个人缴纳基本养老保险费办法 试行 铁道部 岗位技能工资 北大法宝">
+            <td>
+              <div class="doc-num">铁劳〔1993〕147号</div>
+              <span class="badge badge-core">核心依据</span>
+              <span class="badge badge-exp">已失效</span>
+              <div class="doc-meta">发文机关：原铁道部<br />日期：1993年11月24日</div>
+            </td>
+            <td>
+              <div class="doc-title">铁路企业职工个人缴纳基本养老保险费办法（试行）</div>
+              <div class="doc-quote">
+                <strong>核查说明：</strong>属早期铁路行业内部试行文件，目前已失效，公开政府官网及免费互联网暂无公开全文或 PDF 下载。
+              </div>
+            </td>
+            <td>
+              <div class="link-group">
+                <div class="link-row">
+                  <a class="btn-link btn-idx" href="https://www.chinalawedu.com/fagui2006/search_all.shtm?page=24158&ac=272451" target="_blank" rel="noopener noreferrer">
+                    <span>📑</span><span>法律教育网 · 法规目录备案索引</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://www.chinalawedu.com/fagui2006/search_all.shtm?page=24158&ac=272451">复制</button>
+                </div>
+                <div class="link-row">
+                  <a class="btn-link btn-idx" href="https://www.pkulaw.com/" target="_blank" rel="noopener noreferrer">
+                    <span>🔎</span><span>北大法宝 · 专业法规库检索入口</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://www.pkulaw.com/">复制</button>
+                </div>
+              </div>
+            </td>
+            <td class="note-col">
+              <ul>
+                <li>法律教育网第24158页可核验文号与失效状态（原详情页已下线）。</li>
+                <li>如需纸质原件，建议查北大法宝，或向原所属铁路局劳资档案室、当地社保经办窗口调阅。</li>
+              </ul>
+            </td>
+          </tr>
+
+          <!-- 5. 补充：内劳险字〔1999〕8号 -->
+          <tr class="supplement-row" data-tags="nmg rail" data-search="内劳险字〔1999〕8号 内劳险字1999 8号 内蒙古自治区劳动厅 关于企业职工退休和养老金计发有关问题的通知 行业统筹 移交地方 通辽 视同缴费年限">
+            <td>
+              <div class="doc-num">内劳险字〔1999〕8号</div>
+              <span class="badge badge-sup">重点补充</span>
+              <div class="doc-meta">发文机关：原内蒙古劳动厅<br />来源：通辽市政府政务网</div>
+            </td>
+            <td>
+              <div class="doc-title">内蒙古自治区劳动厅关于企业职工退休和养老金计发有关问题的通知</div>
+              <div class="doc-quote">
+                <strong>行业统筹移交核心原句（二（六）2）：</strong>“实行行业统筹前，按国家和自治区规定计算的连续工龄视同缴费年限。”
+              </div>
+              <div class="backup-links">
+                <span>本站高速直下：</span>
+                <a class="backup-chip" href="./files/neilaoxianzi-1999-8.docx" download="内劳险字〔1999〕8号_内蒙古企业职工退休和养老金计发有关问题通知.docx">📥 下载 Word 整理版</a>
+              </div>
+            </td>
+            <td>
+              <div class="link-group">
+                <div class="link-row">
+                  <a class="btn-link btn-gov" href="https://zwfw.tongliao.gov.cn/zwgk/zfxxgk/fdzdgknr/fdzdlzzcjd/202201/t20220112_997230.html" target="_blank" rel="noopener noreferrer">
+                    <span>🏛️</span><span>通辽市政府政务网 · 官方全文</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://zwfw.tongliao.gov.cn/zwgk/zfxxgk/fdzdgknr/fdzdlzzcjd/202201/t20220112_997230.html">复制</button>
+                </div>
+              </div>
+            </td>
+            <td class="note-col">
+              <ul>
+                <li>专门规定原行业统筹（含铁路等）移交内蒙古地方管理后的退休与视同缴费年限认定口径。</li>
+                <li>与内政办字〔2006〕253号同在通辽政务网公开栏目下，建议一并查阅。</li>
+              </ul>
+            </td>
+          </tr>
+
+          <!-- 6. 补充：铁劳〔1995〕80号 -->
+          <tr class="supplement-row" data-tags="rail" data-search="铁劳〔1995〕80号 铁劳1995 80号 铁路企业职工养老保险暂行规定 附件三 铁路企业职工个人缴纳基本养老保险费暂行办法 铁道部 台帐 卡片">
+            <td>
+              <div class="doc-num">铁劳〔1995〕80号</div>
+              <span class="badge badge-sup">重点补充</span>
+              <div class="doc-meta">发文机关：原铁道部<br />日期：1995年6月15日</div>
+            </td>
+            <td>
+              <div class="doc-title">铁路企业职工养老保险暂行规定（含附件三《铁路企业职工个人缴纳基本养老保险费暂行办法》）</div>
+              <div class="doc-quote">
+                <strong>核心内容（附件三全文）：</strong>明确各单位建立《铁路职工养老保险台帐》和《职工养老保险卡片》；第六条规定“过去有关规定与本办法不一致的，均以本办法为准”。
+              </div>
+              <div class="backup-links">
+                <span>本站高速直下：</span>
+                <a class="backup-chip" href="./files/tielao-1995-80.docx" download="铁劳〔1995〕80号_铁路企业职工养老保险暂行规定(含附件一二三).docx">📥 下载含附件三 Word 版</a>
+              </div>
+            </td>
+            <td>
+              <div class="link-group">
+                <div class="link-row">
+                  <a class="btn-link btn-db" href="https://www.hxacc.com/index.php/site/account_law/content_show/113091/0" target="_blank" rel="noopener noreferrer">
+                    <span>🌐</span><span>华夏会计网法规库 · 含附件一二三全文</span>
+                  </a>
+                  <button class="copy-btn" data-url="https://www.hxacc.com/index.php/site/account_law/content_show/113091/0">复制</button>
+                </div>
+              </div>
+            </td>
+            <td class="note-col">
+              <ul>
+                <li>系原铁道部配合国发〔1995〕6号发布的正式全路暂行规定，可衔接替代早期1993年试行办法。</li>
+                <li>页面底端完整收录<strong>附件三（个人缴费暂行办法）</strong>全部八条。</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="empty-state" id="emptyState">未找到匹配的文件，请尝试清空搜索词或切换上方筛选标签。</div>
+    </div>
+
+    <footer>
+      <span>提示：若个别旧站（<code>http://</code>）在微信/手机浏览器内提示不安全，可改用“本站高速直看”直接打开对应的 HTTPS 扫描 PDF 或 Word 整理版。</span>
+      <span>更新日期：2026-12-30</span>
+    </footer>
+  </div>
+
+  <script>
+    const filterBar = document.getElementById("filterBar");
+    const searchInput = document.getElementById("searchInput");
+    const rows = Array.from(document.querySelectorAll("#docBody tr"));
+    const emptyState = document.getElementById("emptyState");
+    let activeFilter = "all";
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      rows.forEach((tr) => {
+        const tags = (tr.dataset.tags || "").split(" ");
+        const hay = (tr.dataset.search + " " + tr.innerText).toLowerCase();
+        const matchTag = activeFilter === "all" || tags.includes(activeFilter);
+        const matchText = !q || hay.includes(q);
+        const show = matchTag && matchText;
+        tr.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      emptyState.style.display = visible === 0 ? "block" : "none";
+    }
+
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      applyFilter();
+    });
+
+    searchInput.addEventListener("input", applyFilter);
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const url = btn.dataset.url;
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const old = btn.textContent;
+        btn.textContent = "已复制";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = old;
+          btn.classList.remove("copied");
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
