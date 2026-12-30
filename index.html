@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>养老保险视同缴费政策文件速查导航</title>
+  <title>养老保险视同缴费政策文件速查与在线阅读</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -15,17 +15,18 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    body.modal-open { overflow: hidden; }
     .container {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 20px 56px;
+      padding: 26px 18px 56px;
     }
     header {
       background: linear-gradient(135deg, #1e3a5f 0%, #244b7a 100%);
       color: #ffffff;
       border-radius: 14px;
-      padding: 26px 28px;
-      margin-bottom: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
       box-shadow: 0 8px 24px rgba(30, 58, 95, 0.14);
     }
     header h1 {
@@ -37,33 +38,24 @@
     header p {
       margin: 0;
       font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
     }
     .legend-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px 18px;
-      margin-top: 16px;
-      padding-top: 14px;
+      margin-top: 14px;
+      padding-top: 13px;
       border-top: 1px solid rgba(255, 255, 255, 0.18);
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
     }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      display: inline-block;
-    }
-    .dot-pdf { background: #ef4444; }
-    .dot-gov { background: #3b82f6; }
-    .dot-db  { background: #10b981; }
-    .dot-idx { background: #f59e0b; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+    .dot-read { background: #38bdf8; }
+    .dot-pdf  { background: #f87171; }
+    .dot-gov  { background: #60a5fa; }
+    .dot-db   { background: #34d399; }
 
     .toolbar {
       display: flex;
@@ -73,11 +65,7 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       border: 1px solid #cbd5e1;
       background: #ffffff;
@@ -88,21 +76,14 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .filter-btn:hover {
-      border-color: #2563eb;
-      color: #1d4ed8;
-    }
+    .filter-btn:hover { border-color: #2563eb; color: #1d4ed8; }
     .filter-btn.active {
       background: #1e3a5f;
       border-color: #1e3a5f;
       color: #ffffff;
       font-weight: 600;
     }
-    .search-box {
-      position: relative;
-      flex: 0 1 280px;
-      min-width: 200px;
-    }
+    .search-box { position: relative; flex: 0 1 280px; min-width: 200px; }
     .search-box input {
       width: 100%;
       padding: 8px 12px 8px 34px;
@@ -134,10 +115,7 @@
       overflow: hidden;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+    table { width: 100%; border-collapse: collapse; }
     thead th {
       background: #f8fafc;
       color: #475569;
@@ -148,27 +126,14 @@
       border-bottom: 1px solid #e2e8f0;
       white-space: nowrap;
     }
-    tbody tr {
-      border-bottom: 1px solid #eef2f6;
-      transition: background 0.12s ease;
-    }
+    tbody tr { border-bottom: 1px solid #eef2f6; transition: background 0.12s ease; }
     tbody tr:last-child { border-bottom: none; }
     tbody tr:hover { background: #fafcff; }
     tbody tr.supplement-row { background: #fcfcfd; }
     tbody tr.supplement-row:hover { background: #f8fafc; }
-    td {
-      padding: 16px;
-      vertical-align: top;
-      font-size: 13.5px;
-    }
+    td { padding: 16px; vertical-align: top; font-size: 13.5px; }
 
-    .doc-num {
-      font-weight: 700;
-      color: #0f172a;
-      font-size: 14px;
-      margin-bottom: 6px;
-      white-space: nowrap;
-    }
+    .doc-num { font-weight: 700; color: #0f172a; font-size: 14px; margin-bottom: 6px; white-space: nowrap; }
     .badge {
       display: inline-block;
       font-size: 11.5px;
@@ -181,18 +146,10 @@
     .badge-core { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
     .badge-sup  { background: #f3e8ff; color: #6d28d9; border: 1px solid #ddd6fe; }
     .badge-exp  { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-    .doc-meta {
-      margin-top: 6px;
-      font-size: 12px;
-      color: #64748b;
-    }
+    .badge-scan { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .doc-meta { margin-top: 6px; font-size: 12px; color: #64748b; }
 
-    .doc-title {
-      font-weight: 600;
-      color: #0f172a;
-      font-size: 14.5px;
-      margin-bottom: 6px;
-    }
+    .doc-title { font-weight: 600; color: #0f172a; font-size: 14.5px; margin-bottom: 6px; }
     .doc-quote {
       font-size: 12.5px;
       color: #475569;
@@ -204,140 +161,89 @@
     }
     .doc-quote strong { color: #1e293b; }
 
-    .link-group {
+    .read-actions {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       gap: 8px;
-      min-width: 245px;
+      margin-top: 10px;
     }
-    .link-row {
-      display: flex;
+    .btn-read-primary {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: nowrap;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #1e3a5f;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(30, 58, 95, 0.18);
     }
+    .btn-read-primary:hover { background: #162d4b; transform: translateY(-1px); }
+    .btn-read-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-read-secondary:hover { border-color: #1e3a5f; color: #1e3a5f; background: #f8fafc; }
+
+    .link-group { display: flex; flex-direction: column; gap: 7px; min-width: 245px; }
+    .link-row { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
     .btn-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.15s ease;
       flex: 1 1 auto;
       line-height: 1.3;
     }
-    .btn-pdf {
-      background: #fef2f2;
-      color: #b91c1c;
-      border: 1px solid #fecaca;
-    }
-    .btn-pdf:hover {
-      background: #b91c1c;
-      color: #ffffff;
-      border-color: #b91c1c;
-    }
-    .btn-gov {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-    }
-    .btn-gov:hover {
-      background: #1d4ed8;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
-    .btn-db {
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-    }
-    .btn-db:hover {
-      background: #047857;
-      color: #ffffff;
-      border-color: #047857;
-    }
-    .btn-idx {
-      background: #fffbeb;
-      color: #b45309;
-      border: 1px solid #fde68a;
-    }
-    .btn-idx:hover {
-      background: #b45309;
-      color: #ffffff;
-      border-color: #b45309;
-    }
+    .btn-pdf { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-pdf:hover { background: #b91c1c; color: #ffffff; border-color: #b91c1c; }
+    .btn-gov { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .btn-gov:hover { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    .btn-db  { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .btn-db:hover  { background: #047857; color: #ffffff; border-color: #047857; }
+    .btn-idx { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .btn-idx:hover { background: #b45309; color: #ffffff; border-color: #b45309; }
+
     .copy-btn {
       flex: 0 0 auto;
       border: 1px solid #e2e8f0;
       background: #ffffff;
       color: #64748b;
       border-radius: 7px;
-      padding: 6px 8px;
+      padding: 5px 8px;
       font-size: 12px;
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
     }
-    .copy-btn:hover {
-      border-color: #94a3b8;
-      color: #0f172a;
-    }
-    .copy-btn.copied {
-      background: #10b981;
-      border-color: #10b981;
-      color: #ffffff;
-    }
+    .copy-btn:hover { border-color: #94a3b8; color: #0f172a; }
+    .copy-btn.copied { background: #10b981; border-color: #10b981; color: #ffffff; }
 
-    .backup-links {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #e2e8f0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      font-size: 12px;
-      color: #64748b;
-    }
-    .backup-chip {
-      color: #334155;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      padding: 3px 9px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 12px;
-      transition: all 0.15s ease;
-    }
-    .backup-chip:hover {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-
-    .note-col {
-      font-size: 12.5px;
-      color: #475569;
-      min-width: 190px;
-    }
-    .note-col ul {
-      margin: 0;
-      padding-left: 16px;
-    }
-    .note-col li {
-      margin-bottom: 5px;
-    }
+    .note-col { font-size: 12.5px; color: #475569; min-width: 185px; }
+    .note-col ul { margin: 0; padding-left: 16px; }
+    .note-col li { margin-bottom: 5px; }
     .note-col li:last-child { margin-bottom: 0; }
 
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 40px 20px;
-      color: #64748b;
-      font-size: 14px;
-    }
+    .empty-state { display: none; text-align: center; padding: 40px 20px; color: #64748b; font-size: 14px; }
 
     footer {
       margin-top: 18px;
@@ -349,34 +255,303 @@
       gap: 8px;
     }
 
+    /* ========== Reader Modal ========== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-shell {
+      width: 100%;
+      max-width: 980px;
+      height: 92vh;
+      background: #ffffff;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-header {
+      padding: 14px 18px;
+      background: #1e3a5f;
+      color: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .modal-title-wrap { min-width: 0; }
+    .modal-docno {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2px;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.35;
+    }
+    .modal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .mh-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .mh-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .mh-btn-close {
+      background: rgba(239, 68, 68, 0.85);
+      border-color: transparent;
+      padding: 6px 12px;
+    }
+    .mh-btn-close:hover { background: #dc2626; }
+
+    .modal-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    .reader-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rtab {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rtab.active {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+    .jump-btn {
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #b45309;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .jump-btn:hover { background: #fef3c7; }
+
+    .modal-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 20px 24px 36px;
+      background: #ffffff;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-body.scan-bg { background: #e2e8f0; padding: 16px 18px 36px; }
+
+    /* Text Reader Styles */
+    .reader-meta {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.7;
+    }
+    .reader-meta a { color: #1d4ed8; word-break: break-all; }
+    .reader-article {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: #0f172a;
+    }
+    .reader-article p {
+      margin: 0 0 12px;
+      text-indent: 2em;
+    }
+    .reader-article p.is-heading {
+      text-indent: 0;
+      font-weight: 700;
+      font-size: 16.5px;
+      color: #1e3a5f;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .reader-article p.is-subhead {
+      text-indent: 0;
+      font-weight: 700;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    mark.key-hit {
+      background: #fef08a;
+      color: #713f12;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Scan Viewer Styles */
+    .scan-nav {
+      position: sticky;
+      top: -16px;
+      z-index: 5;
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(4px);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin: 0 auto 14px;
+      max-width: 860px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .scan-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .scan-pill {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .scan-pill:hover { border-color: #1d4ed8; color: #1d4ed8; }
+    .scan-pill.star {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    .scan-pdf-link {
+      font-size: 12px;
+      color: #b91c1c;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .scan-pdf-link:hover { text-decoration: underline; }
+
+    .scan-page-card {
+      max-width: 860px;
+      margin: 0 auto 18px;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      border: 1px solid #cbd5e1;
+    }
+    .scan-page-card.highlight-card {
+      border: 2px solid #f59e0b;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.22);
+    }
+    .scan-caption {
+      padding: 9px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .scan-page-card.highlight-card .scan-caption {
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .scan-img-wrap {
+      overflow-x: auto;
+      background: #ffffff;
+      text-align: center;
+    }
+    .scan-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: width 0.2s ease;
+    }
+    .scan-img.zoomed {
+      width: 165%;
+      max-width: none;
+      cursor: zoom-out;
+    }
+
     @media (max-width: 860px) {
       .container { padding: 14px 12px 36px; }
       header { padding: 18px 16px; }
       header h1 { font-size: 18px; }
       table, thead, tbody, th, td, tr { display: block; }
       thead { display: none; }
-      tbody tr {
-        padding: 14px;
-        border-bottom: 8px solid #f1f5f9;
-      }
-      td {
-        padding: 6px 0;
-      }
+      tbody tr { padding: 14px; border-bottom: 8px solid #f1f5f9; }
+      td { padding: 6px 0; }
       .link-group, .note-col { min-width: 0; }
       .doc-num { white-space: normal; }
+      .modal-backdrop { padding: 0; }
+      .modal-shell { height: 100vh; max-height: 100dvh; border-radius: 0; }
+      .modal-header { padding: 12px 14px; }
+      .modal-title { font-size: 14.5px; }
+      .modal-subbar { padding: 8px 12px; }
+      .modal-body { padding: 14px 14px 28px; }
+      .modal-body.scan-bg { padding: 10px 8px 28px; }
+      .scan-nav { top: -10px; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #readerModal, #readerModal * { visibility: visible; }
+      #readerModal { position: static; background: #fff; padding: 0; display: block !important; }
+      .modal-shell { height: auto; max-width: 100%; box-shadow: none; }
+      .modal-header-actions, .modal-subbar, .scan-nav { display: none !important; }
+      .modal-body { overflow: visible; padding: 0; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>养老保险视同缴费政策文件速查导航</h1>
-      <p>点击下方彩色按钮，直接跳转对应真实政府官网、官方原版 PDF 扫描件或完整法规库页面；下方灰色标签另提供本站 HTTPS 精简版原件/文档直下，防止手机端个别旧站打不开。</p>
+      <h1>养老保险视同缴费政策文件速查与在线阅读</h1>
+      <p>所有政策原件与官方公报扫描 PDF 均已直接打包进本网页：点击深蓝色<strong>“免下载 · 在线直看”</strong>即可在微信/手机/电脑直接翻阅（无需下载），也可点击右侧彩色按钮随时跳转真实政府官网核验。</p>
       <div class="legend-bar">
-        <span class="legend-item"><span class="dot dot-pdf"></span>红色：官方 PDF 原件直达</span>
-        <span class="legend-item"><span class="dot dot-gov"></span>蓝色：政府/社保官网原文</span>
-        <span class="legend-item"><span class="dot dot-db"></span>绿色：法规库完整全文（含附件）</span>
-        <span class="legend-item"><span class="dot dot-idx"></span>橙色：目录索引 / 专业库检索</span>
+        <span class="legend-item"><span class="dot dot-read"></span>深蓝按钮：免下载页内直看（扫描原件 / 完整全文）</span>
+        <span class="legend-item"><span class="dot dot-pdf"></span>红色按钮：直达政府官网原版 PDF</span>
+        <span class="legend-item"><span class="dot dot-gov"></span>蓝色按钮：直达政府/社保官网原文</span>
+        <span class="legend-item"><span class="dot dot-db"></span>绿色按钮：法规库完整全文</span>
       </div>
     </header>
 
@@ -384,7 +559,7 @@
       <div class="filters" id="filterBar">
         <button class="filter-btn active" data-filter="all">全部文件 (6)</button>
         <button class="filter-btn" data-filter="core">核心依据 (4)</button>
-        <button class="filter-btn" data-filter="pdf">含官方 PDF 直达</button>
+        <button class="filter-btn" data-filter="pdf">含官方原版扫描件</button>
         <button class="filter-btn" data-filter="nmg">内蒙古 / 通辽相关</button>
         <button class="filter-btn" data-filter="rail">铁路行业相关</button>
       </div>
@@ -398,10 +573,10 @@
       <table>
         <thead>
           <tr>
-            <th style="width: 17%;">文件文号 / 属性</th>
-            <th style="width: 31%;">文件名称与核心依据</th>
-            <th style="width: 31%;">直达真实官网 / PDF 链接</th>
-            <th style="width: 21%;">版本完整度与查阅提示</th>
+            <th style="width: 16%;">文件文号 / 属性</th>
+            <th style="width: 34%;">文件名称 · 免下载直接阅读</th>
+            <th style="width: 30%;">跳转真实官网 / 原址 PDF</th>
+            <th style="width: 20%;">核查与查阅提示</th>
           </tr>
         </thead>
         <tbody id="docBody">
@@ -410,6 +585,7 @@
             <td>
               <div class="doc-num">国发〔1995〕6号</div>
               <span class="badge badge-core">核心依据</span>
+              <span class="badge badge-scan">含公报原件扫描</span>
               <div class="doc-meta">发文机关：国务院<br />日期：1995年3月1日</div>
             </td>
             <td>
@@ -417,10 +593,10 @@
               <div class="doc-quote">
                 <strong>核心原句（附件二第一（二）条）：</strong>“实行个人缴费制度前，职工的连续工龄可视同缴费年限。”
               </div>
-              <div class="backup-links">
-                <span>本站高速直看：</span>
-                <a class="backup-chip" href="./files/guofa-1995-6-gongbao.pdf" target="_blank">📄 国务院公报节选PDF (4页)</a>
-                <a class="backup-chip" href="./files/guofa-1995-6-full.pdf" target="_blank">📄 含附件一二完整原版PDF (7页)</a>
+              <div class="read-actions">
+                <button class="btn-read-primary" onclick="openReader('gf1995-6', 'sdzb')">🖼️ 免下载 · 看公报完整扫描件 (7页)</button>
+                <button class="btn-read-secondary" onclick="openReader('gf1995-6', 'gwyb')">📄 国务院公报原版 (4页)</button>
+                <button class="btn-read-secondary" onclick="openReader('gf1995-6', 'text')">📝 纯文字全文</button>
               </div>
             </td>
             <td>
@@ -433,13 +609,13 @@
                 </div>
                 <div class="link-row">
                   <a class="btn-link btn-pdf" href="http://app.shandong.gov.cn/zhengbao/1995/1995-04.pdf" target="_blank" rel="noopener noreferrer">
-                    <span>📄</span><span>山东省政府网 · 政报完整版 PDF</span>
+                    <span>📄</span><span>山东省政府网 · 政报原版 PDF</span>
                   </a>
                   <button class="copy-btn" data-url="http://app.shandong.gov.cn/zhengbao/1995/1995-04.pdf">复制</button>
                 </div>
                 <div class="link-row">
                   <a class="btn-link btn-db" href="https://zc.51shebao.com/detail/803358" target="_blank" rel="noopener noreferrer">
-                    <span>🌐</span><span>51社保政策库 · 含附件一二全文</span>
+                    <span>🌐</span><span>51社保政策库 · 含附件一二</span>
                   </a>
                   <button class="copy-btn" data-url="https://zc.51shebao.com/detail/803358">复制</button>
                 </div>
@@ -447,8 +623,8 @@
             </td>
             <td class="note-col">
               <ul>
-                <li><strong>国务院公报 PDF</strong>：翻至 <strong>第19–22页</strong>（原页码147–150页），为正文全部十一条。</li>
-                <li><strong>山东政报 PDF</strong>：翻至 <strong>第14–20页</strong>（原页码10–16页），含正文 + 附件一、二扫描原件（手机端可直接点左侧“含附件一二完整原版PDF”，仅3.4MB）。</li>
+                <li>点深蓝按钮可直接在线翻看全部 <strong>7页官方扫描原件</strong>，<strong>第6页</strong>已标星定位原句，免下 33MB 整刊。</li>
+                <li>如需核验官方原址，右侧可直达中国政府网与山东省政府网 PDF。</li>
               </ul>
             </td>
           </tr>
@@ -465,9 +641,8 @@
               <div class="doc-quote">
                 <strong>核心原句（附件2指标解释 / 官方引用）：</strong>“视同缴费年限是指参保职工实际缴费年限之前的按国家有关规定计算的连续工作年限。”
               </div>
-              <div class="backup-links">
-                <span>本站高速直下：</span>
-                <a class="backup-chip" href="./files/laobanfa-1997-116.docx" download="劳办发〔1997〕116号_职工基本养老保险个人账户管理暂行办法.docx">📥 下载 Word 整理版</a>
+              <div class="read-actions">
+                <button class="btn-read-primary" onclick="openReader('lbf1997-116', 'text')">📖 免下载 · 在线看全文及官方引用</button>
               </div>
             </td>
             <td>
@@ -500,8 +675,8 @@
             </td>
             <td class="note-col">
               <ul>
-                <li>吉林社保官网为权威 <code>.gov.cn</code> 全文页，办法第6条列明记录“视同缴费年限”。</li>
-                <li>网上转载多省略附件1–3表式；沈阳社保与南安政府官网问答页直接原句引用了附件2的“视同缴费年限”定义。</li>
+                <li>在线全文版已整合吉林社保官网正文与文末两处官网问答原句引用，免下载 Word。</li>
+                <li>点击阅读器上方“定位核心原句”可直接跳至重点。</li>
               </ul>
             </td>
           </tr>
@@ -518,9 +693,8 @@
               <div class="doc-quote">
                 <strong>核心原句（附件《解释》二、缴费年限）：</strong>“实行个人缴费制度之前，按国家和自治区规定计算的连续工龄，可视同缴费年限。”
               </div>
-              <div class="backup-links">
-                <span>本站高速直下：</span>
-                <a class="backup-chip" href="./files/neizhengbanzi-2006-253.docx" download="内政办字〔2006〕253号_正文及完整解释附件.docx">📥 下载含《解释》附件 Word 版</a>
+              <div class="read-actions">
+                <button class="btn-read-primary" onclick="openReader('nzbz2006-253', 'text')">📖 免下载 · 看全文+完整《解释》附件</button>
               </div>
             </td>
             <td>
@@ -533,7 +707,7 @@
                 </div>
                 <div class="link-row">
                   <a class="btn-link btn-db" href="http://www.fcouncil.com/index.php/Home/server/lawdetail/ID/48093" target="_blank" rel="noopener noreferrer">
-                    <span>🌐</span><span>F-Council 法规库 · 含完整《解释》附件</span>
+                    <span>🌐</span><span>F-Council 法规库 · 含《解释》附件</span>
                   </a>
                   <button class="copy-btn" data-url="http://www.fcouncil.com/index.php/Home/server/lawdetail/ID/48093">复制</button>
                 </div>
@@ -541,8 +715,8 @@
             </td>
             <td class="note-col">
               <ul>
-                <li><strong>通辽政务网</strong>为当地政府官方发布页，含通知及《意见》十条正文。</li>
-                <li><strong>F-Council 法规库</strong>完整附带了《关于改革企业职工基本养老金计发办法有关问题的解释》，含“二、缴费年限”原句。</li>
+                <li>在线阅读版已合并<strong>通辽官网正文 + 完整《解释》附件</strong>，并高亮标出“二、缴费年限”原句。</li>
+                <li>手机端可直接在线阅读，避免打开旧 <code>http://</code> 站点受阻。</li>
               </ul>
             </td>
           </tr>
@@ -558,7 +732,10 @@
             <td>
               <div class="doc-title">铁路企业职工个人缴纳基本养老保险费办法（试行）</div>
               <div class="doc-quote">
-                <strong>核查说明：</strong>属早期铁路行业内部试行文件，目前已失效，公开政府官网及免费互联网暂无公开全文或 PDF 下载。
+                <strong>核查说明：</strong>属早期铁路行业内部试行文件，目前已失效，公开政府官网及免费互联网暂无公开全文或 PDF。
+              </div>
+              <div class="read-actions">
+                <button class="btn-read-primary" onclick="openReader('tl1993-147', 'text')">📖 查看核实说明与线下调取指南</button>
               </div>
             </td>
             <td>
@@ -579,8 +756,8 @@
             </td>
             <td class="note-col">
               <ul>
-                <li>法律教育网第24158页可核验文号与失效状态（原详情页已下线）。</li>
-                <li>如需纸质原件，建议查北大法宝，或向原所属铁路局劳资档案室、当地社保经办窗口调阅。</li>
+                <li>法律教育网第24158页可核验备案条目与失效状态。</li>
+                <li>建议结合下方 <strong>铁劳〔1995〕80号附件三</strong> 与单位档案室一并查核。</li>
               </ul>
             </td>
           </tr>
@@ -597,9 +774,8 @@
               <div class="doc-quote">
                 <strong>行业统筹移交核心原句（二（六）2）：</strong>“实行行业统筹前，按国家和自治区规定计算的连续工龄视同缴费年限。”
               </div>
-              <div class="backup-links">
-                <span>本站高速直下：</span>
-                <a class="backup-chip" href="./files/neilaoxianzi-1999-8.docx" download="内劳险字〔1999〕8号_内蒙古企业职工退休和养老金计发有关问题通知.docx">📥 下载 Word 整理版</a>
+              <div class="read-actions">
+                <button class="btn-read-primary" onclick="openReader('nlxz1999-8', 'text')">📖 免下载 · 在线看完整原文</button>
               </div>
             </td>
             <td>
@@ -614,8 +790,7 @@
             </td>
             <td class="note-col">
               <ul>
-                <li>专门规定原行业统筹（含铁路等）移交内蒙古地方管理后的退休与视同缴费年限认定口径。</li>
-                <li>与内政办字〔2006〕253号同在通辽政务网公开栏目下，建议一并查阅。</li>
+                <li>专门规定原行业统筹（含铁路）移交内蒙古地方管理后的视同缴费年限认定口径，已高亮核心条款。</li>
               </ul>
             </td>
           </tr>
@@ -628,20 +803,19 @@
               <div class="doc-meta">发文机关：原铁道部<br />日期：1995年6月15日</div>
             </td>
             <td>
-              <div class="doc-title">铁路企业职工养老保险暂行规定（含附件三《铁路企业职工个人缴纳基本养老保险费暂行办法》）</div>
+              <div class="doc-title">铁路企业职工养老保险暂行规定（含附件三《个人缴纳基本养老保险费暂行办法》）</div>
               <div class="doc-quote">
-                <strong>核心内容（附件三全文）：</strong>明确各单位建立《铁路职工养老保险台帐》和《职工养老保险卡片》；第六条规定“过去有关规定与本办法不一致的，均以本办法为准”。
+                <strong>核心内容（附件三全文）：</strong>要求建立《铁路职工养老保险台帐》和《职工养老保险卡片》；第六条明确取代早期不一致规定。
               </div>
-              <div class="backup-links">
-                <span>本站高速直下：</span>
-                <a class="backup-chip" href="./files/tielao-1995-80.docx" download="铁劳〔1995〕80号_铁路企业职工养老保险暂行规定(含附件一二三).docx">📥 下载含附件三 Word 版</a>
+              <div class="read-actions">
+                <button class="btn-read-primary" onclick="openReader('tl1995-80', 'text')">📖 免下载 · 看全文含附件一二三</button>
               </div>
             </td>
             <td>
               <div class="link-group">
                 <div class="link-row">
                   <a class="btn-link btn-db" href="https://www.hxacc.com/index.php/site/account_law/content_show/113091/0" target="_blank" rel="noopener noreferrer">
-                    <span>🌐</span><span>华夏会计网法规库 · 含附件一二三全文</span>
+                    <span>🌐</span><span>华夏会计网法规库 · 含附件一二三</span>
                   </a>
                   <button class="copy-btn" data-url="https://www.hxacc.com/index.php/site/account_law/content_show/113091/0">复制</button>
                 </div>
@@ -649,8 +823,7 @@
             </td>
             <td class="note-col">
               <ul>
-                <li>系原铁道部配合国发〔1995〕6号发布的正式全路暂行规定，可衔接替代早期1993年试行办法。</li>
-                <li>页面底端完整收录<strong>附件三（个人缴费暂行办法）</strong>全部八条。</li>
+                <li>完整收录主规定及附件一、二、三全文；打开阅读器后点“定位核心原句”可一键跳至<strong>附件三</strong>。</li>
               </ul>
             </td>
           </tr>
@@ -660,11 +833,33 @@
     </div>
 
     <footer>
-      <span>提示：若个别旧站（<code>http://</code>）在微信/手机浏览器内提示不安全，可改用“本站高速直看”直接打开对应的 HTTPS 扫描 PDF 或 Word 整理版。</span>
+      <span>提示：所有公报扫描页与全文均已随本网页打包，手机微信/浏览器内可直接在线翻阅，无需下载文件。</span>
       <span>更新日期：2026-12-30</span>
     </footer>
   </div>
 
+  <!-- Full-Screen Zero-Download Reader Modal -->
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-docno" id="modalDocNo"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+        </div>
+        <div class="modal-header-actions">
+          <button class="mh-btn" onclick="window.print()">🖨️ 打印</button>
+          <button class="mh-btn mh-btn-close" id="modalCloseBtn">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="modal-subbar" id="modalSubbar">
+        <div class="reader-tabs" id="readerTabs"></div>
+        <button class="jump-btn" id="jumpHighlightBtn">🎯 定位核心原句</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./data/docs.js"></script>
   <script>
     const filterBar = document.getElementById("filterBar");
     const searchInput = document.getElementById("searchInput");
@@ -678,9 +873,7 @@
       rows.forEach((tr) => {
         const tags = (tr.dataset.tags || "").split(" ");
         const hay = (tr.dataset.search + " " + tr.innerText).toLowerCase();
-        const matchTag = activeFilter === "all" || tags.includes(activeFilter);
-        const matchText = !q || hay.includes(q);
-        const show = matchTag && matchText;
+        const show = (activeFilter === "all" || tags.includes(activeFilter)) && (!q || hay.includes(q));
         tr.style.display = show ? "" : "none";
         if (show) visible++;
       });
@@ -714,12 +907,158 @@
         const old = btn.textContent;
         btn.textContent = "已复制";
         btn.classList.add("copied");
-        setTimeout(() => {
-          btn.textContent = old;
-          btn.classList.remove("copied");
-        }, 1500);
+        setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
       });
     });
+
+    // ========== Reader Modal Logic ==========
+    const modal = document.getElementById("readerModal");
+    const modalDocNo = document.getElementById("modalDocNo");
+    const modalTitle = document.getElementById("modalTitle");
+    const readerTabs = document.getElementById("readerTabs");
+    const modalBody = document.getElementById("modalBody");
+    const jumpHighlightBtn = document.getElementById("jumpHighlightBtn");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    let currentDocId = null;
+    let currentTab = "text";
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function linkify(str) {
+      return escapeHtml(str).replace(/(https?:\/\/[^\s）)】]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    }
+
+    function highlightText(str, phrases) {
+      let html = escapeHtml(str);
+      (phrases || []).forEach((ph) => {
+        if (!ph) return;
+        const esc = escapeHtml(ph).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        html = html.replace(new RegExp(esc, "g"), '<mark class="key-hit">$&</mark>');
+      });
+      return html;
+    }
+
+    function renderTab() {
+      const doc = window.POLICY_DOCS && window.POLICY_DOCS[currentDocId];
+      if (!doc) return;
+
+      // Render tabs
+      readerTabs.innerHTML = "";
+      const tabs = [];
+      (doc.scanTabs || []).forEach((st) => tabs.push({ id: st.id, label: st.label }));
+      tabs.push({ id: "text", label: "📝 文字全文版（可复制检索）" });
+
+      tabs.forEach((t) => {
+        const b = document.createElement("button");
+        b.className = "rtab" + (t.id === currentTab ? " active" : "");
+        b.textContent = t.label;
+        b.onclick = () => { currentTab = t.id; renderTab(); };
+        readerTabs.appendChild(b);
+      });
+
+      const scanTab = (doc.scanTabs || []).find((st) => st.id === currentTab);
+      modalBody.scrollTop = 0;
+
+      if (scanTab) {
+        modalBody.className = "modal-body scan-bg";
+        const hasStar = scanTab.pages.some((p) => p.highlight);
+        jumpHighlightBtn.style.display = hasStar ? "" : "none";
+        jumpHighlightBtn.textContent = "🎯 跳至含原句扫描页";
+
+        let html = '<div class="scan-nav"><div class="scan-pills">';
+        scanTab.pages.forEach((p, i) => {
+          html += `<button class="scan-pill${p.highlight ? ' star' : ''}" onclick="scrollToScanPage(${i})">${p.highlight ? '★ ' : ''}第${i + 1}页</button>`;
+        });
+        html += `</div><a class="scan-pdf-link" href="${scanTab.pdfUrl}" target="_blank">原始PDF文件 ↗</a></div>`;
+
+        scanTab.pages.forEach((p, i) => {
+          html += `
+            <div class="scan-page-card${p.highlight ? ' highlight-card' : ''}" id="scan-page-${i}">
+              <div class="scan-caption">
+                <span>${escapeHtml(p.caption)}</span>
+                <span style="font-size:12px;color:#64748b;">点击图片可放大</span>
+              </div>
+              <div class="scan-img-wrap">
+                <img class="scan-img" src="${p.src}" alt="${escapeHtml(p.caption)}" loading="${i < 2 ? 'eager' : 'lazy'}" onclick="this.classList.toggle('zoomed')" />
+              </div>
+            </div>
+          `;
+        });
+        modalBody.innerHTML = html;
+      } else {
+        modalBody.className = "modal-body";
+        jumpHighlightBtn.style.display = (doc.highlights && doc.highlights.length) ? "" : "none";
+        jumpHighlightBtn.textContent = "🎯 定位核心原句";
+
+        let html = '<div class="reader-article">';
+        if (doc.meta && doc.meta.length) {
+          html += '<div class="reader-meta">' + doc.meta.map((m) => `<div>${linkify(m)}</div>`).join("") + '</div>';
+        }
+        doc.body.forEach((para) => {
+          const isHeading = /^(附件[一二三四五]?[：:]|第[一二三四五六七八九十]+章|【.+】|关于.+的(?:意见|通知|解释)$|职工基本养老保险个人账户管理暂行办法$|国务院关于深化企业职工养老保险制度改革的通知$|铁路企业职工养老保险暂行规定$)/.test(para);
+          const isSubhead = !isHeading && /^[一二三四五六七八九十]+、/.test(para) && para.length < 40;
+          const cls = isHeading ? ' class="is-heading"' : (isSubhead ? ' class="is-subhead"' : '');
+          html += `<p${cls}>${highlightText(para, doc.highlights)}</p>`;
+        });
+        html += '</div>';
+        modalBody.innerHTML = html;
+      }
+    }
+
+    window.scrollToScanPage = function (idx) {
+      const el = document.getElementById("scan-page-" + idx);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    jumpHighlightBtn.addEventListener("click", () => {
+      const starCard = modalBody.querySelector(".highlight-card");
+      if (starCard) {
+        starCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const mark = modalBody.querySelector("mark.key-hit");
+      if (mark) {
+        mark.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    window.openReader = function (docId, tabId) {
+      const doc = window.POLICY_DOCS && window.POLICY_DOCS[docId];
+      if (!doc) return;
+      currentDocId = docId;
+      currentTab = tabId || ((doc.scanTabs && doc.scanTabs.length) ? doc.scanTabs[0].id : "text");
+      modalDocNo.textContent = doc.docNo;
+      modalTitle.textContent = doc.title;
+      renderTab();
+      modal.classList.add("open");
+      document.body.classList.add("modal-open");
+      history.replaceState(null, "", `#doc=${docId}&tab=${currentTab}`);
+    };
+
+    function closeReader() {
+      modal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+
+    modalCloseBtn.addEventListener("click", closeReader);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeReader(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeReader(); });
+
+    // Support direct hash links like #doc=gf1995-6&tab=sdzb
+    (function checkHash() {
+      const m = location.hash.match(/doc=([^&]+)(?:&tab=([^&]+))?/);
+      if (m && window.POLICY_DOCS && window.POLICY_DOCS[m[1]]) {
+        openReader(m[1], m[2] || undefined);
+      }
+    })();
   </script>
 </body>
 </html>
